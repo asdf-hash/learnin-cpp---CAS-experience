@@ -1,0 +1,6 @@
+[
+{
+  "directory": "/home/danny/Projects/learncpp",
+  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-DNDEBUG", "-o", "build/.objs/learncpp/linux/x86_64/release/src/main.cpp.o", "src/main.cpp"],
+  "file": "src/main.cpp"
+}]
