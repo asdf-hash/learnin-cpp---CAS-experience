@@ -3,9 +3,12 @@ add_rules("mode.debug", "mode.release")
 set_languages("c++23")
 add_rules("plugin.compile_commands.autoupdate", {outputdir = ".vscode", lsp = "clangd"})
 
+set_policy("build.c++.modules.std", true)
+
 target("learncpp")
     set_kind("binary")
     add_files("src/*.cpp")
+    add_files("src/*.cppm") 
     if is_mode("release") then
         add_cxxflags("-O3", "-march=native", "-DNDEBUG")
     end
