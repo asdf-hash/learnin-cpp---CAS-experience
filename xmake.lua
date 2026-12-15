@@ -5,12 +5,15 @@ add_rules("plugin.compile_commands.autoupdate", {outputdir = ".vscode", lsp = "c
 
 set_policy("build.c++.modules.std", true)
 
+add_requires("raylib")
+
 target("learncpp")
     set_kind("binary")
+    add_packages("raylib")
     add_files("src/*.cpp")
     add_files("src/*.cppm") 
     if is_mode("release") then
-        add_cxxflags("-O3", "-march=native", "-DNDEBUG")
+        add_cxxflags("-O3", "-march=native", "-ffast-math")
     end
 
 
