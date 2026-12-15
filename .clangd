@@ -1,2 +1,4 @@
 CompileFlags:
   Remove: [-fmodule-file=*]
+  Add: [-std=c++23]
+  CompilationDatabase: .vscode

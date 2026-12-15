@@ -1,8 +1,8 @@
+#include <cstddef>
 #include <raylib.h>
 import std;
 import engine;
-
-const float TICKTIME = 1.f / 120.f;
+import CONSTANTS;
 
 int main() {
   float accumulator = 0.f;
@@ -12,7 +12,8 @@ int main() {
   engine.Init();
 
   while (engine.isRunning() && !WindowShouldClose()) {
-    //! locks to 20 fps just in case the app is frozen and tries to spawn 1000 updates
+    //! locks to 20 fps just in case the app is frozen and tries to spawn 1000
+    //! updates
     accumulator += std::min(GetFrameTime(), 0.05f);
 
     world.addBody(0, 0, 1, 100);
@@ -22,12 +23,13 @@ int main() {
       accumulator -= TICKTIME;
     }
 
+    // RENDERING
     BeginDrawing();
     ClearBackground(BLACK);
     for (std::size_t i = 0; i < engine.world.size(); ++i) {
       auto b = engine.world[i];
       //! stupid ass raylib uses top left as 0,0 and +x is right, +y is DOWN
-      DrawCircleV({b.posX, b.posY}, engine.world.RADIUS, WHITE);
+      DrawCircleV({b.posX, b.posY}, RADIUS, WHITE);
     }
     EndDrawing();
   }

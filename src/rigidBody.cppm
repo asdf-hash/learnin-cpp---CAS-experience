@@ -1,7 +1,7 @@
-module;
 export module rigidBody;
 
 import std;
+import CONSTANTS;
 
 // Temporary handle into World's SoA arrays. Copying it copies the references,
 // so writes go straight to the vectors. Don't store it: any addBody() can
@@ -20,20 +20,16 @@ export struct BodyRef {
 //! For the intents of this project we will never remove a rigidbody
 export struct World {
   // Basic Data used in Hot Loops
-  //* Organized like this cuz it allows for SIMD optimizations. Will regret later 👍
-  std::vector<float> posX{};
-  std::vector<float> posY{};
-  std::vector<float> invMass{};
-  std::vector<float> velX{};
-  std::vector<float> velY{};
-  std::vector<float> forceX{};
-  std::vector<float> forceY{};
-  std::vector<float> restitution{};
+  //* Organized like this cuz it allows for SIMD optimizations. Will regret
+  // later 👍
+  std::vector<float> posX, posY;
+  std::vector<float> invMass;
+  std::vector<float> velX, velY;
+  std::vector<float> forceX, forceY;
+  std::vector<float> restitution;
 
-  static constexpr float RADIUS = 2.f;
-  static constexpr float GRAVITY = 100.f; //* take one pixel as 1dm
-
-  int addBody(float x = 0.f, float y = 0.f, float mass = 1.f, float vx = 0.f, float vy = 0.f, float restitution = 1.f) {
+  int addBody(float x = 0.f, float y = 0.f, float mass = 1.f, float vx = 0.f,
+              float vy = 0.f, float restitution = 0.8f) {
     // Already Regretting
     posX.push_back(x);
     posY.push_back(y);
@@ -46,12 +42,28 @@ export struct World {
     return static_cast<int>(posX.size()) - 1;
   }
 
-  std::size_t size() const {
-    return posX.size();
-  }
+  inline std::size_t size() const { return posX.size(); }
 
   // Allows cleaner syntax elsewhere
-  BodyRef operator[](std::size_t i) {
-    return {posX[i], posY[i], invMass[i], velX[i], velY[i], forceX[i], forceY[i], restitution[i]};
+  inline BodyRef operator[](std::size_t i) {
+    return {posX[i], posY[i],   invMass[i], velX[i],
+            velY[i], forceX[i], forceY[i],  restitution[i]};
   }
 };
+
+export inline void integrate(BodyRef b) {
+
+  // add radius
+  if ((b.velX > 0 && b.posX > 1280) || (b.velX < 0 && b.posX < 0)) {
+    b.velX *= -b.restitution;
+  }
+  if ((b.velY > 0 && b.posY > 720) || (b.velY < 0 && b.posY < 0)) {
+    b.velY *= -b.restitution;
+  }
+
+  b.velX += b.forceX * TICKTIME;
+  b.velY += (b.forceY + GRAVITY) * TICKTIME;
+
+  b.posX += b.velX * TICKTIME;
+  b.posY += b.velY * TICKTIME;
+}

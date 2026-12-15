@@ -1,6 +1,9 @@
-add_rules("mode.debug", "mode.release")
+add_rules("mode.release")
 
 set_languages("c++23")
+
+set_toolchains("clang")
+
 add_rules("plugin.compile_commands.autoupdate", {outputdir = ".vscode", lsp = "clangd"})
 
 set_policy("build.c++.modules.std", true)
@@ -12,8 +15,10 @@ target("learncpp")
     add_packages("raylib")
     add_files("src/*.cpp")
     add_files("src/*.cppm") 
+
     if is_mode("release") then
-        add_cxxflags("-O3", "-march=native", "-ffast-math")
+        add_cxxflags("-march=native", "-ffast-math")
+       -- add_cxxflags("-Rpass=loop-vectorize","-Rpass-missed=loop-vectorize","-Rpass-analysis=loop-vectorize")
     end
 
 

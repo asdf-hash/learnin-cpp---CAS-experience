@@ -5,9 +5,7 @@ import std;
 
 export struct Engine {
   bool Init();
-  bool isRunning() {
-    return running;
-  };
+  bool isRunning() { return running; };
   void Update(float dt);
 
   World world;
@@ -18,19 +16,9 @@ private:
 
 module : private;
 
-const float TICKTIME = 1.f / 120.f;
-
 bool Engine::Init() {
   running = true;
   return true;
-}
-
-void integrate(BodyRef b) {
-  b.velX += b.forceX * TICKTIME;
-  b.velY += (b.forceY - World::GRAVITY) * TICKTIME;
-
-  b.posX += b.velX * TICKTIME;
-  b.posY -= b.velY * TICKTIME;
 }
 
 void Engine::Update(float dt) {
