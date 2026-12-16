@@ -6,9 +6,7 @@ import std;
 
 export struct Engine {
   bool Init();
-  bool isRunning() {
-    return running;
-  };
+  bool isRunning() { return running; };
   void Update(float dt);
 
   World world;
@@ -30,7 +28,7 @@ void Engine::Update(float dt) {
   }
 
   // need multiple passes to fully seperate each ball from each other.
-  for (int it = 0; it < SOLVER_ITERATIONS; ++it) {
+  for (std::size_t it = 0; it < SOLVER_ITERATIONS; ++it) {
     solveCollisions(world);
     resolveWalls(world);
   }

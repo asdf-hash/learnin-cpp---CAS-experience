@@ -1,3 +1,4 @@
+module;
 export module CONSTANTS;
 
 import std;
@@ -12,4 +13,13 @@ export {
   inline constexpr int SOLVER_ITERATIONS = 8;
   inline constexpr std::size_t MAX_BODIES = 3000;
   inline constexpr float SPAWN_INTERVAL = 0.01f;
+
+  inline constexpr std::size_t cell_size = static_cast<std::size_t>(RADIUS) * 2;
+  static_assert(cell_size > 0, "RADIUS must be positive");
+  // ts is optimal, its constexpr anyways.
+  inline constexpr std::size_t grid_cols =
+      (static_cast<std::size_t>(WORLD_W) + cell_size - 1) / cell_size;
+  inline constexpr std::size_t grid_rows =
+      (static_cast<std::size_t>(WORLD_H) + cell_size - 1) / cell_size;
+  inline constexpr std::size_t gridCount = grid_cols * grid_rows;
 }

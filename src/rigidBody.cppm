@@ -4,6 +4,7 @@ import std;
 import CONSTANTS;
 
 // Temporary handle into World's SoA arrays. Do not store anywhere.
+//* ID is the index of this object
 export struct BodyRef {
   float &posX;
   float &posY;
@@ -26,8 +27,8 @@ export struct World {
   std::vector<float> forceX, forceY;
   std::vector<float> restitution;
 
-  int addBody(float x = 0.f, float y = 0.f, float mass = 1.f, float vx = 0.f, float vy = 0.f,
-              float restitution = 0.8f) {
+  int addBody(float x = 0.f, float y = 0.f, float mass = 1.f, float vx = 0.f,
+              float vy = 0.f, float restitution = 0.8f) {
     // Already Regretting
     posX.push_back(x);
     posY.push_back(y);
@@ -40,16 +41,17 @@ export struct World {
     return static_cast<int>(posX.size()) - 1;
   }
 
-  inline std::size_t size() const {
-    return posX.size();
-  }
+  inline std::size_t size() const { return posX.size(); }
 
-  // Allows cleaner syntax elsewhere, dont touch
+  // Allows cleaner syntax elsewhere, dont touch, just update the end if ever
+  // need to add attributes.
   inline BodyRef operator[](std::size_t i) {
-    return {posX[i], posY[i], invMass[i], velX[i], velY[i], forceX[i], forceY[i], restitution[i]};
+    return {posX[i], posY[i],   invMass[i], velX[i],
+            velY[i], forceX[i], forceY[i],  restitution[i]};
   }
 };
 
+// basic physics
 export inline void integrate(BodyRef b) {
   b.velX += b.forceX * b.invMass * TICKTIME;
   b.velY += (b.forceY + GRAVITY) * b.invMass * TICKTIME;
@@ -64,8 +66,10 @@ inline float bounced(float v, float e) {
 }
 
 // stupid clang wont vectorize unless i can prove no aliasing
-inline void resolveWallsSoA(std::size_t n, float *__restrict posX, float *__restrict posY, float *__restrict velX,
-                            float *__restrict velY, const float *__restrict restitution) {
+inline void resolveWallsSoA(std::size_t n, float *__restrict posX,
+                            float *__restrict posY, float *__restrict velX,
+                            float *__restrict velY,
+                            const float *__restrict restitution) {
   for (std::size_t i = 0; i < n; ++i) {
     const float x = posX[i];
     const float y = posY[i];
@@ -73,8 +77,11 @@ inline void resolveWallsSoA(std::size_t n, float *__restrict posX, float *__rest
     const float vy = velY[i];
     const float e = restitution[i];
 
-    const bool hitX = (x > WORLD_W - RADIUS && vx > 0.f) || (x < RADIUS && vx < 0.f);
-    const bool hitY = (y > WORLD_H - RADIUS && vy > 0.f) || (y < RADIUS && vy < 0.f);
+    // collision check
+    const bool hitX =
+        (x > WORLD_W - RADIUS && vx > 0.f) || (x < RADIUS && vx < 0.f);
+    const bool hitY =
+        (y > WORLD_H - RADIUS && vy > 0.f) || (y < RADIUS && vy < 0.f);
 
     posX[i] = std::clamp(x, RADIUS, WORLD_W - RADIUS);
     posY[i] = std::clamp(y, RADIUS, WORLD_H - RADIUS);
@@ -84,12 +91,16 @@ inline void resolveWallsSoA(std::size_t n, float *__restrict posX, float *__rest
 }
 
 export inline void resolveWalls(World &w) {
-  resolveWallsSoA(w.size(), w.posX.data(), w.posY.data(), w.velX.data(), w.velY.data(), w.restitution.data());
+  // cause i need __restrict to prove to the compiler that there are no pointer
+  // aliasing.
+  resolveWallsSoA(w.size(), w.posX.data(), w.posY.data(), w.velX.data(),
+                  w.velY.data(), w.restitution.data());
 }
 
 // one row of the pair matrix: body i vs every body after it
-inline void collideRow(std::size_t i, std::size_t n, float *__restrict posX, float *__restrict posY,
-                       float *__restrict velX, float *__restrict velY, const float *__restrict invMass,
+inline void collideRow(std::size_t i, std::size_t n, float *__restrict posX,
+                       float *__restrict posY, float *__restrict velX,
+                       float *__restrict velY, const float *__restrict invMass,
                        const float *__restrict restitution) {
   // snapshot of body i, read once so the loop doesnt touch posX[i] etc
   const float px = posX[i];
@@ -102,7 +113,7 @@ inline void collideRow(std::size_t i, std::size_t n, float *__restrict posX, flo
   constexpr float minDist = RADIUS + RADIUS;
 
   //* body i's corrections get summed here and applied after the loop
-  //! this is what lets clang vectorize
+  //! this is what lets clang vectorize(at least the inner loop)
   float dPx = 0.f, dPy = 0.f, dVx = 0.f, dVy = 0.f;
 
   for (std::size_t j = i + 1; j < n; ++j) {
@@ -110,13 +121,14 @@ inline void collideRow(std::size_t i, std::size_t n, float *__restrict posX, flo
 
     const float dx = px - posX[j];
     const float dy = py - posY[j];
-    // distance^2 to compare wether there is a collision at all
+    // distance^2 to compare weather there is a collision at all
     const float distSq = dx * dx + dy * dy;
     const float invMassSum = im1 + im2;
 
     // literally a bool for colliding and movable
     //* (sum checks for at least one movable)
-    const float hit = (distSq < minDist * minDist && invMassSum > 0.f) ? 1.f : 0.f;
+    const float hit =
+        (distSq < minDist * minDist && invMassSum > 0.f) ? 1.f : 0.f;
 
     const float dist = std::sqrt(distSq);
 
@@ -124,13 +136,15 @@ inline void collideRow(std::size_t i, std::size_t n, float *__restrict posX, flo
     const float safeDist = std::max(dist, 1e-6f);
     const float safeSum = std::max(invMassSum, 1e-6f);
 
-    //! concentric circles have no direction (dx,dy = 0,0) and identical gravity so
-    //! they'd never separate. fall back to pushing straight up (0,-1)
+    //! concentric circles have no direction (dx,dy = 0,0) and identical gravity
+    //! so they'd never separate. fall back to pushing straight up (0,-1) in
+    //! order to seperate
     const bool concentric = dist <= 1e-6f;
     const float nx = concentric ? 0.f : dx / safeDist;
     const float ny = concentric ? -1.f : dy / safeDist;
 
-    //* multiplying by "hit" zeroes everything below for pairs that arent touching or immobile pairs
+    //* multiplying by "hit" zeroes everything below for pairs that arent
+    // touching or immobile pairs
     const float overlap = (minDist - dist) * hit;
 
     // basic physics just reason it out 👍
@@ -169,8 +183,10 @@ inline void collideRow(std::size_t i, std::size_t n, float *__restrict posX, flo
 
 export inline void solveCollisions(World &w) {
   const std::size_t n = w.size();
+  // loops through every element then loops through every remaining element in a
+  // SIMD loop
   for (std::size_t i = 0; i < n; ++i) {
-    collideRow(i, n, w.posX.data(), w.posY.data(), w.velX.data(), w.velY.data(), w.invMass.data(),
-               w.restitution.data());
+    collideRow(i, n, w.posX.data(), w.posY.data(), w.velX.data(), w.velY.data(),
+               w.invMass.data(), w.restitution.data());
   }
 }
