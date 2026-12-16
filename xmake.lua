@@ -20,6 +20,7 @@ target("learncpp")
         add_cxxflags("-march=native", "-ffast-math")
     end
     if is_mode("debug") then
+        set_optimize("faster")
         add_cxxflags("-march=native", "-ffast-math")
         add_cxxflags("-Rpass=loop-vectorize","-Rpass-missed=loop-vectorize","-Rpass-analysis=loop-vectorize")
     end

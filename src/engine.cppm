@@ -1,6 +1,7 @@
 export module engine;
 
 import rigidBody;
+import CONSTANTS;
 import std;
 
 export struct Engine {
@@ -26,5 +27,11 @@ bool Engine::Init() {
 void Engine::Update(float dt) {
   for (std::size_t i = 0; i < world.size(); ++i) {
     integrate(world[i]);
+  }
+
+  // need multiple passes to fully seperate each ball from each other.
+  for (int it = 0; it < SOLVER_ITERATIONS; ++it) {
+    solveCollisions(world);
+    resolveWalls(world);
   }
 }
