@@ -1,36 +1,6 @@
 [
 {
   "directory": "/home/danny/Projects/learncpp",
-  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-ffast-math", "-DNDEBUG", "-x", "c++-module", "--precompile", "-Wno-include-angled-in-module-purview", "-Wno-reserved-module-identifier", "-Wno-deprecated-declarations", "-o", "build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/c549fad04d28cd97/std.pcm", "/usr/share/libc++/v1/std.cppm"],
-  "file": "/usr/share/libc++/v1/std.cppm"
-},
-{
-  "directory": "/home/danny/Projects/learncpp",
-  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-ffast-math", "-DNDEBUG", "-fmodule-file=std=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/c549fad04d28cd97/std.pcm", "-x", "c++-module", "--precompile", "-o", "build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/185843da3ff2ed02/rigidBody.pcm", "src/rigidBody.cppm"],
-  "file": "src/rigidBody.cppm"
-},
-{
-  "directory": "/home/danny/Projects/learncpp",
-  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-ffast-math", "-DNDEBUG", "-fmodule-file=rigidBody=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/185843da3ff2ed02/rigidBody.pcm", "-fmodule-file=std=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/c549fad04d28cd97/std.pcm", "-x", "c++-module", "--precompile", "-o", "build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/0cc11faddf5b5400/engine.pcm", "src/engine.cppm"],
-  "file": "src/engine.cppm"
-},
-{
-  "directory": "/home/danny/Projects/learncpp",
-  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-ffast-math", "-DNDEBUG", "-Wno-include-angled-in-module-purview", "-Wno-reserved-module-identifier", "-Wno-deprecated-declarations", "-o", "build/.objs/learncpp/linux/x86_64/release/usr/share/libc++/v1/std.cppm.o", "/usr/share/libc++/v1/std.cppm"],
-  "file": "/usr/share/libc++/v1/std.cppm"
-},
-{
-  "directory": "/home/danny/Projects/learncpp",
-  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-ffast-math", "-DNDEBUG", "-fmodule-file=std=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/c549fad04d28cd97/std.pcm", "-o", "build/.objs/learncpp/linux/x86_64/release/src/rigidBody.cppm.o", "src/rigidBody.cppm"],
-  "file": "src/rigidBody.cppm"
-},
-{
-  "directory": "/home/danny/Projects/learncpp",
-  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-ffast-math", "-DNDEBUG", "-fmodule-file=rigidBody=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/185843da3ff2ed02/rigidBody.pcm", "-fmodule-file=std=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/c549fad04d28cd97/std.pcm", "-o", "build/.objs/learncpp/linux/x86_64/release/src/engine.cppm.o", "src/engine.cppm"],
-  "file": "src/engine.cppm"
-},
-{
-  "directory": "/home/danny/Projects/learncpp",
-  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-std=c++23", "-O3", "-march=native", "-ffast-math", "-DNDEBUG", "-fmodule-file=engine=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/0cc11faddf5b5400/engine.pcm", "-fmodule-file=rigidBody=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/185843da3ff2ed02/rigidBody.pcm", "-fmodule-file=std=build/.gens/learncpp/linux/x86_64/release/rules/bmi/cache/interfaces/c549fad04d28cd97/std.pcm", "-o", "build/.objs/learncpp/linux/x86_64/release/src/main.cpp.o", "src/main.cpp"],
+  "arguments": ["/usr/bin/clang++", "-c", "-Qunused-arguments", "-m64", "-stdlib=libc++", "-g", "-O0", "-std=c++23", "-march=native", "-ffast-math", "-Rpass=loop-vectorize", "-Rpass-missed=loop-vectorize", "-Rpass-analysis=loop-vectorize", "-fmodule-file=CONSTANTS=build/.gens/learncpp/linux/x86_64/debug/rules/bmi/cache/interfaces/34b48734198828ee/CONSTANTS.pcm", "-fmodule-file=engine=build/.gens/learncpp/linux/x86_64/debug/rules/bmi/cache/interfaces/0cc11faddf5b5400/engine.pcm", "-fmodule-file=rigidBody=build/.gens/learncpp/linux/x86_64/debug/rules/bmi/cache/interfaces/185843da3ff2ed02/rigidBody.pcm", "-fmodule-file=std=build/.gens/learncpp/linux/x86_64/debug/rules/bmi/cache/interfaces/c549fad04d28cd97/std.pcm", "-o", "build/.objs/learncpp/linux/x86_64/debug/src/main.cpp.o", "src/main.cpp"],
   "file": "src/main.cpp"
 }]

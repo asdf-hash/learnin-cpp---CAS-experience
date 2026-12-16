@@ -1,4 +1,4 @@
-add_rules("mode.release")
+add_rules("mode.release","mode.debug")
 
 set_languages("c++23")
 
@@ -18,10 +18,11 @@ target("learncpp")
 
     if is_mode("release") then
         add_cxxflags("-march=native", "-ffast-math")
-       -- add_cxxflags("-Rpass=loop-vectorize","-Rpass-missed=loop-vectorize","-Rpass-analysis=loop-vectorize")
     end
-
-
+    if is_mode("debug") then
+        add_cxxflags("-march=native", "-ffast-math")
+        add_cxxflags("-Rpass=loop-vectorize","-Rpass-missed=loop-vectorize","-Rpass-analysis=loop-vectorize")
+    end
 --
 -- If you want to known more usage about xmake, please see https://xmake.io
 --

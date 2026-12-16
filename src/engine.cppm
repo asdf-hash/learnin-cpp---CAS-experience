@@ -5,7 +5,9 @@ import std;
 
 export struct Engine {
   bool Init();
-  bool isRunning() { return running; };
+  bool isRunning() {
+    return running;
+  };
   void Update(float dt);
 
   World world;
