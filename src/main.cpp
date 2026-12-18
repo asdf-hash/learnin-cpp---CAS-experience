@@ -26,8 +26,8 @@ int main() {
     accumulator += frameTime;
 
     if (world.size() < MAX_BODIES) {
-      for (int i = 0; i < 10; i++)
-        world.addBody(RADIUS, RADIUS, 1, 1000);
+      for (int i = 0; i < 1000; i++)
+        world.addBody(RADIUS, RADIUS, 1, 100);
     }
 
     while (accumulator > TICKTIME) {

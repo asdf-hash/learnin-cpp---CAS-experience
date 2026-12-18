@@ -17,7 +17,6 @@ private:
   bool running;
 };
 
-module : private;
 
 bool Engine::Init() {
   running = true;

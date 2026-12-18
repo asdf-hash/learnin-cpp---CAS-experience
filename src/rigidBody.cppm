@@ -197,14 +197,14 @@ inline void collideRow(std::size_t i, std::size_t jBegin, std::size_t jEnd, floa
   velY[i] = std::clamp(vy + dVy, -1000.f, 1000.f);
 }
 
-// O(n^2) archive version, kept for performance comparisons.
-export inline void solveCollisionsBrute(World &w) {
-  const std::size_t n = w.size();
-  for (std::size_t i = 0; i < n; ++i) {
-    collideRow(i, i + 1, n, w.posX.data(), w.posY.data(), w.velX.data(), w.velY.data(), w.invMass.data(),
-               w.restitution.data());
-  }
-}
+// // O(n^2) archive version, kept for performance comparisons.
+// export inline void solveCollisionsBrute(World &w) {
+//   const std::size_t n = w.size();
+//   for (std::size_t i = 0; i < n; ++i) {
+//     collideRow(i, i + 1, n, w.posX.data(), w.posY.data(), w.velX.data(), w.velY.data(), w.invMass.data(),
+//                w.restitution.data());
+//   }
+// }
 
 // Requires scatterSorted to have ran this frame, which it shouldve
 export inline void solveCollisions(World &w) {
@@ -226,7 +226,7 @@ export inline void solveCollisions(World &w) {
     const std::size_t cy = a / cols;
     const bool hasLeft = cx > 0;
     const bool hasRight = cx + 1 < cols;
-    const bool hasBelow = cy + 1 < rows;
+    const bool hasBelow = cy + 1 < rows; // actually above now
 
     const std::size_t sameRowEnd = cs[hasRight ? a + 2 : a + 1];
     collideRow(i, i + 1, sameRowEnd, posX, posY, velX, velY, invMass, restitution);
@@ -248,7 +248,8 @@ inline void computeCellsSoA(std::size_t n, const float *__restrict posX, const f
 
   for (std::size_t i = 0; i < n; i++) {
     const int cx = std::clamp(static_cast<int>(posX[i] * invCell), 0, cols - 1);
-    const int cy = std::clamp(static_cast<int>(posY[i] * invCell), 0, rows - 1);
+    // bottom up causes less jitter
+    const int cy = rows - 1 - std::clamp(static_cast<int>(posY[i] * invCell), 0, rows - 1);
 
     cellOf[i] = static_cast<std::uint32_t>(cy * cols + cx);
   }

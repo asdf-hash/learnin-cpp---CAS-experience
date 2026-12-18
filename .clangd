@@ -1,4 +1,4 @@
 CompileFlags:
-  Remove: [-fmodule-file=*]
+  Remove: [-fmodule-file=*, -fmodules, -fmodule-mapper=*, -fmodules-ts, -flto]
   Add: [-std=c++23]
   CompilationDatabase: .vscode
