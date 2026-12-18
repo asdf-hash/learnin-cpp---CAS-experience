@@ -4,5 +4,3 @@ build/
 .vscode/
 # MacOS Cache
 .DS_Store
-
-.vscode/compile_commands.json
